@@ -1,37 +1,64 @@
-## Welcome to GitHub Pages
+# aleksolaine.github.io
 
-You can use the [editor on GitHub](https://github.com/aleksolInfinite/aleksolInfinite.github.io/edit/master/README.md) to maintain and preview the content for your website in Markdown files.
+Personal portfolio and resume of Aleksi Laine, game programmer.
+Live at **<https://aleksolaine.github.io>**.
 
-Whenever you commit to this repository, GitHub Pages will run [Jekyll](https://jekyllrb.com/) to rebuild the pages in your site, from the content in your Markdown files.
+## What this is
 
-### Markdown
+A hand-written static site. No build step, no framework, no package manager — GitHub Pages
+serves the files in this repository exactly as they are. Editing a `.html` file and pushing is
+the entire deploy process.
 
-Markdown is a lightweight and easy-to-use syntax for styling your writing. It includes conventions for
+## Layout
 
-```markdown
-Syntax highlighted code block
+```
+index.html              Home: intro, project cards, about
+resume.html             Profile, projects, education, employment, skills
+3D_game.html            3D adventure RPG (Unreal Engine / Unity)
+game_project.html       Unity 2D games: Scavenger and Space Invaders
+med_app.html            MedReminder Android app
+website_project.html    Notes on this website
 
-# Header 1
-## Header 2
-### Header 3
-
-- Bulleted
-- List
-
-1. Numbered
-2. List
-
-**Bold** and _Italic_ and `Code` text
-
-[Link](url) and ![Image](src)
+css/style.css           Whole stylesheet: design tokens, layout, components
+js/gallery.js           Native <dialog> lightbox for the Scavenger gallery
+fonts/                  Self-hosted IBM Plex Sans + Serif (woff2, OFL)
+img/                    Screenshots, thumbnails, banner
+vids/                   Raw gameplay captures (not referenced by any page)
+favicon.svg             AL monogram
+robots.txt, sitemap.xml
 ```
 
-For more details see [GitHub Flavored Markdown](https://guides.github.com/features/mastering-markdown/).
+## Working on it
 
-### Jekyll Themes
+Preview over HTTP:
 
-Your Pages site will use the layout and styles from the Jekyll theme you have selected in your [repository settings](https://github.com/aleksolInfinite/aleksolInfinite.github.io/settings). The name of this theme is saved in the Jekyll `_config.yml` configuration file.
+```powershell
+.\tools\serve.ps1
+```
 
-### Support or Contact
+Then open <http://localhost:4173/>. The script uses only .NET's `HttpListener`, so it needs no
+Python or Node installed.
 
-Having trouble with Pages? Check out our [documentation](https://help.github.com/categories/github-pages-basics/) or [contact support](https://github.com/contact) and we’ll help you sort it out.
+**Don't preview by double-clicking the `.html` files.** Everything except the YouTube embeds
+works fine over `file://`, but the embeds fail with *"Error 153 — Video player configuration
+error"*: a `file://` page has a null origin, and the YouTube player refuses to start without a
+real one. This is a local-preview artifact only — the videos work on the deployed site, and they
+failed the same way before the site was rebuilt.
+
+The header, nav, and footer are duplicated verbatim in each page. That is deliberate: it keeps the
+markup real HTML rather than JavaScript-injected, at the cost of updating six files when the nav
+changes.
+
+### Conventions
+
+- Colours, spacing, and type sizes are CSS custom properties on `:root` in `css/style.css`.
+  Change them there, not at the call site.
+- Text colours are contrast-checked against `--surface`; anything new should clear 4.5:1.
+- Every `<img>` needs `alt`, `width`, and `height`. Dimensions prevent layout shift.
+- Gallery images use `<a href="full.jpg" data-gallery="groupName"><img thumb></a>`. The lightbox
+  enhances that markup; with JavaScript off the links still open the full image.
+
+## Credits
+
+Fonts are [IBM Plex](https://github.com/IBM/plex), SIL Open Font License 1.1.
+Game art credits are noted on the relevant project pages.

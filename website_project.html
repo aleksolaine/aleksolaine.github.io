@@ -2,57 +2,71 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="description" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Website Project — Aleksi Laine</title>
+    <meta name="description"
+          content="Notes on this website: a resume and showcase of current skills and motivation to learn, built while first learning HTML and CSS.">
+    <link rel="canonical" href="https://aleksolaine.github.io/website_project.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Aleksi Laine">
+    <meta property="og:title" content="Website Project — Aleksi Laine">
+    <meta property="og:description"
+          content="Notes on this website: a resume and showcase of current skills and motivation to learn, built while first learning HTML and CSS.">
+    <meta property="og:url" content="https://aleksolaine.github.io/website_project.html">
+    <meta property="og:image" content="https://aleksolaine.github.io/img/coffeecode.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/ibm-plex-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/ibm-plex-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
-    <link href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans|IBM+Plex+Serif&display=swap&subset=latin-ext" rel="stylesheet">
-    <title>Aleksi Laine</title>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<div class="top">
-    <header id="top-banner">
-        <div class="titles">
-            <h1>
-                ALEKSI LAINE
-            </h1>
-            <h2>
-                Game Programmer Student
-            </h2>
-        </div>
-    </header>
-
-    <div class="linkrow">
-        <a href="index.html ">Resume</a>
-        <a href="game_project.html">Unity Game</a>
-        <a href="med_app.html">Android App</a>
-        <a href="website_project.html">Website Project</a>
+<header class="site-header">
+    <div class="site-header__titles">
+        <h1><a href="index.html">Aleksi Laine</a></h1>
+        <p>Game Programmer</p>
     </div>
+</header>
 
-</div>
+<nav class="site-nav" aria-label="Primary">
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="3D_game.html">3D Adventure RPG</a></li>
+        <li><a href="game_project.html">Unity 2D Games</a></li>
+    </ul>
+</nav>
 
-<section>
-    <p>
-        This website is intended to act as a resume and showcase of my current skills and especially motivation to learn.
-        I started my studies in programming last autumn (2019), and only started learning HTML and CSS in January, 2020.
-        This website will evolve as my skills develop, and even if it isn't the most professional website found on the web (yet),
-        I hope it delivers my great motivation to learn and to do.
-    </p>
-</section>
+<main id="main">
+    <article class="panel">
+        <section>
+            <h2>Website Project</h2>
+            <p>
+                This website is intended to act as a resume and showcase of my current skills and especially motivation
+                to learn.
+                I started my studies in programming last autumn (2019), and only started learning HTML and CSS in
+                January, 2020.
+                This website will evolve as my skills develop, and even if it isn't the most professional website found
+                on the web (yet),
+                I hope it delivers my great motivation to learn and to do.
+            </p>
+        </section>
+    </article>
+</main>
 
-<footer>
-    <section class="contact">
-        <header>
-            <h3>
-                Contact
-            </h3>
-        </header>
+<footer class="site-footer">
+    <div class="site-footer__inner">
+        <h2>Contact</h2>
         <ul>
             <li>050 407 9066</li>
             <li>aleksi.laine@metropolia.fi</li>
             <li>Tilanhoitajankaari 11 C 79<br>00790 Helsinki</li>
         </ul>
-    </section>
+    </div>
 </footer>
 </body>
 </html>

@@ -2,51 +2,71 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta content="" name="description">
-    <meta content="width=device-width, initial-scale=1" name="viewport">
-    <link href="css/style.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans|IBM+Plex+Serif&display=swap&subset=latin-ext" rel="stylesheet">
-    <title>Aleksi Laine</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resume — Aleksi Laine</title>
+    <meta name="description"
+          content="Resume of Aleksi Laine: profile, projects, education at Metropolia University of Applied Sciences, past employment and skills in C#, C++, Unity and Unreal Engine.">
+    <link rel="canonical" href="https://aleksolaine.github.io/resume.html">
+
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="Aleksi Laine">
+    <meta property="og:title" content="Resume — Aleksi Laine">
+    <meta property="og:description"
+          content="Resume of Aleksi Laine: profile, projects, education, past employment and skills in C#, C++, Unity and Unreal Engine.">
+    <meta property="og:url" content="https://aleksolaine.github.io/resume.html">
+    <meta property="og:image" content="https://aleksolaine.github.io/img/coffeecode.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/ibm-plex-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/ibm-plex-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<script src="js/head.js"></script>
-<main>
-    <article id="resumecontent">
-        <section id="resumebox1">
-            <header>
-                <h3>
-                    Profile
-                </h3>
-            </header>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+    <div class="site-header__titles">
+        <h1><a href="index.html">Aleksi Laine</a></h1>
+        <p>Game Programmer</p>
+    </div>
+</header>
+
+<nav class="site-nav" aria-label="Primary">
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="resume.html" aria-current="page">Resume</a></li>
+        <li><a href="3D_game.html">3D Adventure RPG</a></li>
+        <li><a href="game_project.html">Unity 2D Games</a></li>
+    </ul>
+</nav>
+
+<main id="main">
+    <div class="resume-grid">
+        <section class="resume-card">
+            <h2>Profile</h2>
             <p>
-                Extremely motivated aspiring game programmer. Solid foundation skills in game dev, but still craving to learn all
+                Extremely motivated aspiring game programmer. Solid foundation skills in game dev, but still craving to
+                learn all
                 there is to learn. My goal is to reach a position where the work I do shows in the end product and makes
                 a difference in user experience.
             </p>
         </section>
 
-    <section id="resumebox2">
-        <header>
-            <h3>
-                Projects
-            </h3>
-        </header>
-        <ul>
-            <li><a href="3D_game.html">3D Adventure RPG</a></li>
-            <li><a href="game_project.html">2D Unity Games</a></li>
-            <li>Unity VR Demo</li>
-            <li>OpenGL Basic 3D Engine</li>
-            <li>2D Physics Engine (python)</li>
-        </ul>
+        <section class="resume-card">
+            <h2>Projects</h2>
+            <ul>
+                <li><a href="3D_game.html">3D Adventure RPG</a></li>
+                <li><a href="game_project.html">2D Unity Games</a></li>
+                <li>Unity VR Demo</li>
+                <li>OpenGL Basic 3D Engine</li>
+                <li>2D Physics Engine (python)</li>
+            </ul>
         </section>
 
-    <section id="resumebox3">
-        <header>
-                <h3>
-                    Education
-                </h3>
-            </header>
-            <ul>
+        <section class="resume-card">
+            <h2>Education</h2>
+            <ul class="timeline">
                 <li>
                     <h4>Metropolia University of Applied Sciences</h4>
                     <h5>AUG 2019-(2022)</h5>
@@ -60,13 +80,9 @@
             </ul>
         </section>
 
-    <section id="resumebox4">
-        <header>
-                <h3>
-                    Past Employment
-                </h3>
-            </header>
-            <ul>
+        <section class="resume-card">
+            <h2>Past Employment</h2>
+            <ul class="timeline">
                 <li>
                     <h4>LimoFinland, Chauffeur</h4>
                     <h5>APR 2015 - AUG 2019</h5>
@@ -86,71 +102,73 @@
                 </li>
             </ul>
         </section>
-    </article>
-    <article id="skills">
-        <header>
-            <h3>
-                Skills
-            </h3>
-        </header>
-        <div class="skillBox">
-            <p>Finnish & English</p>
-            <div class="skill">
-                <div class="skill_level" style="width: 100%"></div>
-            </div>
-        </div>
-        <div class="skillBox">
-            <p>C# & C++</p>
-            <div class="skill">
-                <div class="skill_level" style="width: 65%"></div>
-            </div>
-        </div>
-        <div class="skillBox">
-            <p>Unity</p>
-            <div class="skill">
-                <div class="skill_level" style="width: 60%"></div>
-            </div>
-        </div>
-        <div class="skillBox">
-            <p>Unreal Engine</p>
-            <div class="skill">
-                <div class="skill_level" style="width: 60%"></div>
-            </div>
-        </div>
-        <div class="skillBox">
-            <p>JavaScript & Python</p>
-            <div class="skill">
-                <div class="skill_level" style="width: 40%"></div>
-            </div>
-        </div>
-        <div class="skillBox">
-            <p>HTML & CSS</p>
-            <div class="skill">
-                <div class="skill_level" style="width: 30%"></div>
-            </div>
-        </div>
     </div>
-        <div class="skillBox">
-            <p>SQL</p>
+
+    <section class="panel" aria-labelledby="skills-heading">
+        <h2 id="skills-heading">Skills</h2>
+        <div class="skills">
             <div class="skill">
-                <div class="skill_level" style="width: 25%"></div>
+                <p id="skill-lang">Finnish &amp; English</p>
+                <div class="skill__track" role="meter" aria-labelledby="skill-lang"
+                     aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100 percent">
+                    <div class="skill__fill" style="width: 100%"></div>
+                </div>
+            </div>
+            <div class="skill">
+                <p id="skill-cs">C# &amp; C++</p>
+                <div class="skill__track" role="meter" aria-labelledby="skill-cs"
+                     aria-valuemin="0" aria-valuemax="100" aria-valuenow="65" aria-valuetext="65 percent">
+                    <div class="skill__fill" style="width: 65%"></div>
+                </div>
+            </div>
+            <div class="skill">
+                <p id="skill-unity">Unity</p>
+                <div class="skill__track" role="meter" aria-labelledby="skill-unity"
+                     aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60 percent">
+                    <div class="skill__fill" style="width: 60%"></div>
+                </div>
+            </div>
+            <div class="skill">
+                <p id="skill-unreal">Unreal Engine</p>
+                <div class="skill__track" role="meter" aria-labelledby="skill-unreal"
+                     aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60 percent">
+                    <div class="skill__fill" style="width: 60%"></div>
+                </div>
+            </div>
+            <div class="skill">
+                <p id="skill-js">JavaScript &amp; Python</p>
+                <div class="skill__track" role="meter" aria-labelledby="skill-js"
+                     aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" aria-valuetext="40 percent">
+                    <div class="skill__fill" style="width: 40%"></div>
+                </div>
+            </div>
+            <div class="skill">
+                <p id="skill-html">HTML &amp; CSS</p>
+                <div class="skill__track" role="meter" aria-labelledby="skill-html"
+                     aria-valuemin="0" aria-valuemax="100" aria-valuenow="30" aria-valuetext="30 percent">
+                    <div class="skill__fill" style="width: 30%"></div>
+                </div>
+            </div>
+            <div class="skill">
+                <p id="skill-sql">SQL</p>
+                <div class="skill__track" role="meter" aria-labelledby="skill-sql"
+                     aria-valuemin="0" aria-valuemax="100" aria-valuenow="25" aria-valuetext="25 percent">
+                    <div class="skill__fill" style="width: 25%"></div>
+                </div>
             </div>
         </div>
-    </article>
+    </section>
 </main>
-<footer>
-    <section class="contact">
-        <header>
-            <h3>
-                Contact
-            </h3>
-        </header>
+
+<footer class="site-footer">
+    <div class="site-footer__inner">
+        <h2>Contact</h2>
         <ul>
             <li>+358 50 407 9066</li>
             <li>aleksi.laine@metropolia.fi</li>
             <li>Tilanhoitajankaari 11 C 79<br>00790 Helsinki</li>
         </ul>
-    </section>
+    </div>
 </footer>
 </body>
 </html>

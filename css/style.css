@@ -1,302 +1,738 @@
-html {
-    scroll-behavior: smooth;
-}
-body {
-    width: 700px;
-    margin: auto;
-    font-family: 'IBM Plex Serif', serif;
-    background-image: linear-gradient(to right, darkmagenta, black, darkmagenta);
-    box-shadow: 0 20px 50px rgba(0,0,0,.5);
-    color: #fff
-}
-main {
-    display: flex;
-    flex-wrap: wrap;
-    width: 100%;
-}
-section {
-    padding: 1rem 2rem;
-    width: 100%;
-}
-.top {
-    background-image: url("../img/coffeecode.jpg");
-    background-size: cover;
-}
-#top-banner {
-    display: flex;
-    flex-wrap: wrap;
-    width: 95%;
-    padding: 2.5%;
-    height: content-box;
-}
-.titles {
-    width: fit-content;
-    padding: 6px;
-    margin: auto;
-    backdrop-filter: blur(8px);
-    box-sizing: border-box;
-    border: #fff 3px solid;
-}
-h1 a {
-    text-decoration: none;
-    color: darkmagenta;
-}
-h1 a:hover {
-    color: magenta;
-}
-.titles h1{
-    margin: auto;
-    width: max-content;
+/* ==========================================================================
+   Aleksi Laine — portfolio
+   Hand-written static CSS. No build step, no framework.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Fonts — self-hosted IBM Plex (OFL). Sans is a variable font, so one file
+   covers the whole 100–700 weight range; Serif ships as static instances.
+   -------------------------------------------------------------------------- */
+
+@font-face {
+    font-family: 'IBM Plex Sans';
+    font-style: normal;
+    font-weight: 100 700;
+    font-display: swap;
+    src: url('../fonts/ibm-plex-sans-var-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-.titles h2{
-    margin: auto;
-    width: max-content;
+@font-face {
+    font-family: 'IBM Plex Sans';
+    font-style: normal;
+    font-weight: 100 700;
+    font-display: swap;
+    src: url('../fonts/ibm-plex-sans-var-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: 'IBM Plex Serif';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/ibm-plex-serif-400-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'IBM Plex Serif';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/ibm-plex-serif-400-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: 'IBM Plex Serif';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('../fonts/ibm-plex-serif-600-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'IBM Plex Serif';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('../fonts/ibm-plex-serif-600-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* --------------------------------------------------------------------------
+   Design tokens
+   Contrast against --surface (L=0.0050), all ≥ 4.5:1 AA:
+     --text      16.4:1     --text-dim  8.9:1     --accent  7.2:1
+   -------------------------------------------------------------------------- */
+
+:root {
+    --bg: #0a060c;
+    --surface: #140d18;
+    --surface-2: #1e1424;
+    --surface-3: #291a30;
+
+    --text: #f2ecf5;
+    --text-dim: #b9adc2;
+
+    --accent: #ff5ce1;
+    --accent-deep: #8b008b;
+    --border: rgba(255, 92, 225, .22);
+    --border-strong: rgba(255, 92, 225, .45);
+
+    --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'IBM Plex Serif', ui-serif, Georgia, serif;
+
+    --step--1: clamp(.82rem, .79rem + .12vw, .89rem);
+    --step-0: clamp(1rem, .96rem + .2vw, 1.13rem);
+    --step-1: clamp(1.2rem, 1.13rem + .35vw, 1.44rem);
+    --step-2: clamp(1.44rem, 1.32rem + .6vw, 1.86rem);
+    --step-3: clamp(1.73rem, 1.53rem + .98vw, 2.4rem);
+    --step-4: clamp(2.07rem, 1.75rem + 1.6vw, 3.1rem);
+
+    --sp-1: .25rem;
+    --sp-2: .5rem;
+    --sp-3: .75rem;
+    --sp-4: 1rem;
+    --sp-5: 1.5rem;
+    --sp-6: 2rem;
+    --sp-7: 3rem;
+    --sp-8: 4rem;
+
+    --radius: 10px;
+    --measure: 68ch;
+    --container: 60rem;
+}
+
+/* --------------------------------------------------------------------------
+   Reset / base
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    /* Anchor targets clear the sticky nav */
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-serif);
+    font-size: var(--step-0);
+    line-height: 1.65;
+    color: var(--text);
+    background-color: var(--bg);
+    /* Ambient magenta wash — sits behind content, never under text */
+    background-image:
+            radial-gradient(60rem 40rem at 0% 0%, rgba(139, 0, 139, .38), transparent 60%),
+            radial-gradient(60rem 40rem at 100% 20%, rgba(139, 0, 139, .30), transparent 60%);
+    background-attachment: fixed;
 }
 
 h1, h2, h3, h4, h5, h6 {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    line-height: 1.2;
+    text-wrap: balance;
+    margin: 0 0 var(--sp-3);
 }
 
-h4 {
-    margin: 2rem 1px 5px 1px;
-}
-
-h5 {
-    margin: 1px;
-    color: fuchsia;
-}
-
-article {
-    padding: 0%;
-    background-color: rgba(0,0,0,0.5);
-    display: flex;
-    flex-wrap: wrap;
-    width: 100%;
-}
-
-#resumecontent section {
-    box-sizing: border-box;
-    width: 50%;
-    padding: 2%;
-}
-
-#resumecontent h3 {
-    margin-top: 1px;
-}
-
-#resumebox1 {
-    border-right: 4px solid rgba(100,0,100,0.8);
-    border-left: 8px solid rgba(100,0,100,0.8);
-    border-top: 8px solid rgba(100,0,100,0.8);
-    border-bottom: 4px solid rgba(100,0,100,0.8);
-}
-
-#resumebox2 {
-    border-right: 8px solid rgba(100,0,100,0.8);
-    border-left: 4px solid rgba(100,0,100,0.8);
-    border-top: 8px solid rgba(100,0,100,0.8);
-    border-bottom: 4px solid rgba(100,0,100,0.8);
-}
-
-#resumebox3 {
-    border-right: 4px solid rgba(100,0,100,0.8);
-    border-left: 8px solid rgba(100,0,100,0.8);
-    border-top: 4px solid rgba(100,0,100,0.8);
-    border-bottom: 8px solid rgba(100,0,100,0.8);
-}
-
-li p {
-    margin: 1px;
-}
-
-#resumebox4 {
-    border-right: 8px solid rgba(100,0,100,0.8);
-    border-left: 4px solid rgba(100,0,100,0.8);
-    border-top: 4px solid rgba(100,0,100,0.8);
-    border-bottom: 8px solid rgba(100,0,100,0.8);
-}
-
-footer {
-    width: 100%;
-    background-color: black;
-    color: white;
-}
-
-footer h3 {
-    margin-top: 1px;
-}
+h1 { font-size: var(--step-4); }
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-2); }
+h4 { font-size: var(--step-1); }
+h5 { font-size: var(--step-0); }
 
 p {
-    margin: 1rem 0;
+    margin: 0 0 var(--sp-4);
+    max-width: var(--measure);
+    text-wrap: pretty;
 }
 
 a {
-    font-weight: bold;
-    color: fuchsia;
-    text-decoration: none;
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .18em;
 }
+
 a:hover {
-    color: #fff;
+    color: var(--text);
 }
 
-.linkrow {
-    width: 100%;
-    display: flex;
-    justify-content: space-evenly;
+img {
+    max-width: 100%;
+    height: auto;
 }
-.linkrow a {
-    width: 100%;
-    border: 5px #D6D6D6 solid;
-    text-align: center;
-    padding: 2px;
-    background-color: black;
-    color: white;
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Skip link
+   -------------------------------------------------------------------------- */
+
+.skip-link {
+    position: absolute;
+    left: var(--sp-2);
+    top: var(--sp-2);
+    z-index: 100;
+    padding: var(--sp-2) var(--sp-4);
+    background: var(--accent);
+    color: #140d18;
+    border-radius: var(--radius);
+    font-family: var(--font-sans);
     text-decoration: none;
-    font-weight: bold;
+    transform: translateY(-150%);
 }
 
-.linkrow a:hover {
-    background-color: fuchsia;
-    color: black;
+.skip-link:focus {
+    transform: translateY(0);
+    color: #140d18;
 }
 
-.contact {
-    background-color: transparent;
+/* --------------------------------------------------------------------------
+   Header + nav
+   -------------------------------------------------------------------------- */
+
+.site-header {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: clamp(9rem, 22vw, 14rem);
+    padding: var(--sp-6) var(--sp-4);
+    background-image: url('../img/coffeecode.jpg');
+    background-size: cover;
+    background-position: center;
+    border-bottom: 1px solid var(--border);
 }
 
-table, td, th, tr {
-    border: 2px solid black;
-    border-spacing: 0;
-}
-#skills {
-    width: 100%;
-    background: #333;
-    padding: 2%;
-    box-sizing: border-box;
-    border-right: 8px solid rgba(95, 0, 95, 0.8);
-    border-left: 8px solid rgba(95, 0, 95, 0.8);
-    border-bottom: 8px solid rgba(95, 0, 95, 0.8);
+/* Darkening scrim so the title always clears contrast over the photo */
+.site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(10, 6, 12, .55), rgba(10, 6, 12, .78));
 }
 
-#skills h3 {
-    margin: auto 0 1rem auto;
+.site-header__titles {
+    position: relative;
+    padding: var(--sp-4) var(--sp-6);
+    border: 2px solid rgba(255, 255, 255, .85);
+    border-radius: var(--radius);
+    background: rgba(10, 6, 12, .35);
+    backdrop-filter: blur(8px);
+    text-align: center;
+}
+
+.site-header__titles h1,
+.site-header__titles p {
+    margin: 0;
+    max-width: none;
+}
+
+.site-header__titles h1 {
+    font-size: var(--step-3);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.site-header__titles h1 a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.site-header__titles h1 a:hover {
+    color: var(--accent);
+}
+
+.site-header__titles p {
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(20, 13, 24, .92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+}
+
+.site-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--sp-1);
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: var(--sp-2);
+    list-style: none;
+}
+
+.site-nav a {
+    display: block;
+    padding: var(--sp-2) var(--sp-4);
+    border-radius: var(--radius);
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    color: var(--text);
+    text-decoration: none;
+    transition: background-color .15s ease, color .15s ease;
+}
+
+.site-nav a:hover {
+    background: var(--surface-3);
+    color: var(--accent);
+}
+
+.site-nav a[aria-current='page'] {
+    background: var(--accent);
+    color: #140d18;
+}
+
+/* --------------------------------------------------------------------------
+   Layout
+   -------------------------------------------------------------------------- */
+
+main {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: var(--sp-7) var(--sp-4) var(--sp-8);
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--sp-5);
+    margin-bottom: var(--sp-6);
+}
+
+.panel > :last-child,
+.panel section > :last-child {
+    margin-bottom: 0;
+}
+
+.panel section + section {
+    margin-top: var(--sp-6);
+}
+
+.lede {
+    font-size: var(--step-1);
+    color: var(--text-dim);
+}
+
+.page-title {
+    margin-bottom: var(--sp-6);
+}
+
+/* --------------------------------------------------------------------------
+   Project cards (home)
+   -------------------------------------------------------------------------- */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: var(--sp-4);
     padding: 0;
-    color: #fff;
-    letter-spacing: 2px;
-
+    margin: 0;
+    list-style: none;
 }
 
-.skillBox {
-    box-sizing: border-box;
-    width: 95%;
-    margin: 8px auto 8px 0;
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    height: 100%;
+    padding: var(--sp-5);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-deep);
+    border-radius: var(--radius);
+    transition: border-color .15s ease, transform .15s ease;
 }
 
-.skillBox p {
-    color: #fff;
-    margin: 0 0 10px;
+.card:hover,
+.card:focus-within {
+    border-color: var(--border-strong);
+    border-left-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.card h3 {
+    margin: 0;
+    font-size: var(--step-1);
+}
+
+/* Stretch the title link over the whole card so the card is one hit target */
+.card h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+
+.card p {
+    margin: 0;
+    font-size: var(--step--1);
+    color: var(--text-dim);
+    max-width: none;
+}
+
+/* --------------------------------------------------------------------------
+   Resume
+   -------------------------------------------------------------------------- */
+
+.resume-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--sp-4);
+    margin-bottom: var(--sp-6);
+}
+
+.resume-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--accent-deep);
+    border-radius: var(--radius);
+    padding: var(--sp-5);
+}
+
+.resume-card > :last-child {
+    margin-bottom: 0;
+}
+
+.resume-card ul {
+    margin: 0;
+    padding-left: 1.1rem;
+}
+
+.timeline {
+    list-style: none;
     padding: 0;
-    font-weight: bold;
 }
 
-.skill {
-    background: #262626;
-    padding: 4px;
-    box-sizing: border-box;
-    border: 1px solid darkmagenta;
-    border-radius: 2px;
+.timeline li + li {
+    margin-top: var(--sp-4);
 }
 
-.skill_level {
-    background: darkmagenta;
+.timeline h4 {
+    margin-bottom: 0;
+}
+
+.timeline h5 {
+    margin: 0 0 var(--sp-2);
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    font-weight: 400;
+    letter-spacing: .08em;
+    color: var(--accent);
+}
+
+.timeline p {
+    margin: 0;
+}
+
+/* Skill meters */
+
+.skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--sp-4) var(--sp-5);
+}
+
+.skill p {
+    margin: 0 0 var(--sp-2);
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    font-weight: 600;
+    max-width: none;
+}
+
+.skill__track {
+    height: 12px;
+    padding: 2px;
+    background: var(--surface-3);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+}
+
+.skill__fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-deep), var(--accent));
+    border-radius: 999px;
+}
+
+/* --------------------------------------------------------------------------
+   Media: images, galleries, embeds
+   -------------------------------------------------------------------------- */
+
+.embed {
+    aspect-ratio: 16 / 9;
     width: 100%;
-    height: 10px;
+    margin: var(--sp-4) 0 var(--sp-5);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.embed iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+.banner-img {
+    display: block;
+    margin-bottom: var(--sp-4);
+    border-radius: var(--radius);
+}
+
+.gallery {
+    display: grid;
+    /* Capped at 12.5rem (200px) — the thumbnails' native width, so they never upscale */
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 12.5rem));
+    justify-content: start;
+    gap: var(--sp-3);
+    padding: 0;
+    margin: var(--sp-4) 0 0;
+    list-style: none;
+}
+
+.gallery a {
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    line-height: 0;
+    transition: border-color .15s ease, transform .15s ease;
+}
+
+.gallery a:hover {
+    border-color: var(--accent);
+    transform: scale(1.02);
+}
+
+.gallery img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Native <dialog> lightbox — progressive enhancement over plain image links */
+
+.lightbox {
+    width: min(92vw, 1400px);
+    max-width: none;
+    max-height: 92vh;
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    overflow: visible;
+}
+
+.lightbox::backdrop {
+    background: rgba(5, 2, 7, .88);
+    backdrop-filter: blur(4px);
+}
+
+.lightbox img {
+    display: block;
+    width: 100%;
+    max-height: 82vh;
+    object-fit: contain;
+    background: #000;
+}
+
+.lightbox__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    padding: var(--sp-2) var(--sp-3);
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    border-top: 1px solid var(--border);
+}
+
+.lightbox__count {
+    color: var(--text-dim);
+}
+
+.lightbox button {
+    font: inherit;
+    color: var(--text);
+    background: var(--surface-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--sp-2) var(--sp-4);
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease;
+}
+
+.lightbox button:hover {
+    background: var(--accent);
+    color: #140d18;
+}
+
+.lightbox button[disabled] {
+    opacity: .4;
+    cursor: default;
+}
+
+.lightbox button[disabled]:hover {
+    background: var(--surface-3);
+    color: var(--text);
+}
+
+/* --------------------------------------------------------------------------
+   Tables — scroll inside their own container, never the page
+   -------------------------------------------------------------------------- */
+
+.table-wrap {
+    overflow-x: auto;
+    margin: var(--sp-4) 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
 }
 
 table {
-    margin: 1rem auto 0;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--step--1);
 }
 
-th, td{
-    margin: auto;
-    border: 1px solid grey;
+caption {
+    padding: var(--sp-3);
+    text-align: left;
+    color: var(--text-dim);
+    font-family: var(--font-sans);
+}
 
-}
-tr:nth-child(even) {
-    background-color: rgba(256,256,256,0.1);
-}
 th, td {
-    padding: 5px;
+    padding: var(--sp-2) var(--sp-3);
+    text-align: left;
+    border-bottom: 1px solid var(--border);
 }
 
-#game_github {
-    font-weight: bold;
-    color: fuchsia;
-    text-decoration: none;
+thead th {
+    font-family: var(--font-sans);
+    background: var(--surface-3);
+    white-space: nowrap;
 }
 
-#game_github:hover {
-    color: #fff;
+tbody th {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    color: var(--accent);
 }
 
-#intro {
-    margin: 0;
-    padding: 1rem 2rem;
-    width: 60%;
-    box-sizing: border-box;
+tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, .04);
 }
 
-#projects {
-    margin: 0;
-    padding: 1rem;
-    width: 40%;
-    height: fit-content;
-    box-sizing: border-box;
-    border-bottom: 3px #fff solid;
-    border-left: 3px #fff solid;
-    background-color: rgba(256,256,256,0.1);
-    align-content: center;
+tbody tr:last-child th,
+tbody tr:last-child td {
+    border-bottom: 0;
 }
 
-#projects ul {
-    padding: 0 0 0 20px;
-}
-#game_media ul {
-    width: 600px;
-    list-style-type: none;
-    padding: 0;
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+
+.site-footer {
+    border-top: 1px solid var(--border);
+    background: rgba(10, 6, 12, .6);
 }
 
-li h4 {
-    margin: 2rem auto 1px auto;
-}
-iframe {
-    width: 560px;
-    height: 315px;
-    display: flex;
-    margin: 1rem auto;
+.site-footer__inner {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: var(--sp-6) var(--sp-4);
 }
 
-#game_imgs img{
-    border: grey 1px solid;
+.site-footer h2 {
+    font-size: var(--step-1);
 }
 
-#game_imgs{
-    margin: 1rem auto;
-    padding: 0;
+.site-footer ul {
     display: flex;
     flex-wrap: wrap;
-}
-
-#game_imgs li {
-    width: 50%;
-}
-
-figure {
+    gap: var(--sp-2) var(--sp-6);
+    padding: 0;
     margin: 0;
-    display: flex;
-    justify-content: space-evenly;
+    list-style: none;
+    color: var(--text-dim);
+    font-size: var(--step--1);
 }
-figure a{
+
+/* --------------------------------------------------------------------------
+   Utilities
+   -------------------------------------------------------------------------- */
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.toc {
+    padding-left: 1.1rem;
+}
+
+.toc li + li {
+    margin-top: var(--sp-1);
 }
