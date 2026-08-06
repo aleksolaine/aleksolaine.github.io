@@ -787,15 +787,36 @@ tbody tr:last-child td {
     font-size: var(--step-1);
 }
 
+/* Stacked on narrow screens, one row once there is width for it. */
 .site-footer ul {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--sp-2) var(--sp-6);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
     padding: 0;
     margin: 0;
     list-style: none;
     color: var(--text-dim);
     font-size: var(--step--1);
+}
+
+/* 40em is where all four items fit on one line without wrapping */
+@media (min-width: 40em) {
+    .site-footer ul {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        column-gap: var(--sp-6);
+    }
+}
+
+/* Phone, email and LinkedIn get tapped more than clicked, so they carry a touch
+   target rather than the 19px the text alone would occupy. 40px keeps the stack
+   tight while staying well clear of the 24px WCAG 2.5.8 minimum. */
+.site-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
 }
 
 /* --------------------------------------------------------------------------
