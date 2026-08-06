@@ -57,6 +57,27 @@ changes.
 - Every `<img>` needs `alt`, `width`, and `height`. Dimensions prevent layout shift.
 - Gallery images use `<a href="full.jpg" data-gallery="groupName"><img thumb></a>`. The lightbox
   enhances that markup; with JavaScript off the links still open the full image.
+- YouTube embeds are click-to-play facades, not iframes. Each is a link to youtube.com wrapping a
+  self-hosted thumbnail; `js/video.js` swaps in the real player on click. Nothing is requested
+  from YouTube until someone clicks, and with JavaScript off the link opens the video on
+  youtube.com. To add one:
+
+  ```html
+  <div class="embed">
+    <a class="embed__facade" href="https://www.youtube.com/watch?v=ID"
+       data-embed="https://www.youtube-nocookie.com/embed/ID?autoplay=1"
+       data-title="Title announced for the player"
+       target="_blank" rel="noopener">
+      <img src="img/video-NAME.jpg" width="1280" height="720" loading="lazy" alt="">
+      <span class="embed__play" aria-hidden="true"></span>
+      <span class="embed__label">Play &ldquo;Video title&rdquo; <span>on YouTube</span></span>
+    </a>
+  </div>
+  ```
+
+  The thumbnail is `https://i.ytimg.com/vi/ID/maxresdefault.jpg`, downloaded into `img/`. The
+  inner `<span>on YouTube</span>` is removed by `video.js`, so the label reads correctly whether
+  or not the click plays inline — leave it in the markup.
 
 ## Credits
 

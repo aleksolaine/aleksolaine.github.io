@@ -200,10 +200,16 @@
 
             <h4>Playlist of Videos</h4>
             <div class="embed">
-                <iframe src="https://www.youtube.com/embed/videoseries?list=PLF8tdr30BNJ4tWYD-6qoklNOVwnItS6LB"
-                        title="Scavenger gameplay video playlist" loading="lazy"
-                        allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen></iframe>
+                <a class="embed__facade"
+                   href="https://www.youtube.com/playlist?list=PLF8tdr30BNJ4tWYD-6qoklNOVwnItS6LB"
+                   data-embed="https://www.youtube-nocookie.com/embed/videoseries?list=PLF8tdr30BNJ4tWYD-6qoklNOVwnItS6LB&amp;autoplay=1"
+                   data-title="Scavenger gameplay video playlist"
+                   target="_blank" rel="noopener">
+                    <img src="img/video-scavenger-playlist.jpg" width="960" height="540" loading="lazy" alt="">
+                    <span class="embed__play" aria-hidden="true"></span>
+                    <span class="embed__label">Play the Scavenger playlist
+                        <span>on YouTube</span></span>
+                </a>
             </div>
 
             <h4>Images</h4>
@@ -306,6 +312,7 @@
     </div>
 </footer>
 
+<script src="js/video.js" defer></script>
 <script src="js/gallery.js" defer></script>
 </body>
 </html>

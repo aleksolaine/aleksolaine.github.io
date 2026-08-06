@@ -526,6 +526,92 @@ main {
     display: block;
 }
 
+/*
+ * Click-to-play facade. The markup is a plain link to YouTube wrapping a
+ * self-hosted thumbnail; js/video.js swaps in the real iframe on click. No
+ * request reaches YouTube until the visitor asks for the video, and with
+ * JavaScript off the link still opens it on youtube.com.
+ */
+
+.embed__facade {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+    background: #000;
+}
+
+.embed__facade img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity .15s ease, transform .3s ease;
+}
+
+.embed__facade:hover img,
+.embed__facade:focus-visible img {
+    opacity: .72;
+    transform: scale(1.02);
+}
+
+.embed__play {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 4.75rem;
+    height: 3.35rem;
+    background: rgba(10, 6, 12, .78);
+    border: 2px solid var(--accent);
+    border-radius: 14px;
+    transition: background-color .15s ease, transform .15s ease;
+}
+
+/* Play triangle, nudged right to sit optically centred */
+.embed__play::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 0;
+    height: 0;
+    transform: translateX(12%);
+    border-left: 1.15rem solid var(--accent);
+    border-top: .72rem solid transparent;
+    border-bottom: .72rem solid transparent;
+    transition: border-left-color .15s ease;
+}
+
+.embed__facade:hover .embed__play,
+.embed__facade:focus-visible .embed__play {
+    background: var(--accent);
+    transform: scale(1.06);
+}
+
+.embed__facade:hover .embed__play::after,
+.embed__facade:focus-visible .embed__play::after {
+    border-left-color: #140d18;
+}
+
+.embed__label {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: var(--sp-3) var(--sp-4);
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--text);
+    background: linear-gradient(transparent, rgba(10, 6, 12, .92) 55%);
+}
+
+.embed__label span {
+    color: var(--text-dim);
+    font-weight: 400;
+}
+
 .banner-img {
     display: block;
     margin-bottom: var(--sp-4);
