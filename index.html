@@ -2,76 +2,114 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="description" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Aleksi Laine — Game Programmer</title>
+    <meta name="description"
+          content="Portfolio and resume of Aleksi Laine, game programmer. Lead programmer on a 3D adventure RPG in Unreal Engine, plus 2D Unity game projects.">
+    <link rel="canonical" href="https://aleksolaine.github.io/index.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Aleksi Laine">
+    <meta property="og:title" content="Aleksi Laine — Game Programmer">
+    <meta property="og:description"
+          content="Portfolio and resume of Aleksi Laine, game programmer. Lead programmer on a 3D adventure RPG in Unreal Engine, plus 2D Unity game projects.">
+    <meta property="og:url" content="https://aleksolaine.github.io/index.html">
+    <meta property="og:image" content="https://aleksolaine.github.io/img/coffeecode.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/ibm-plex-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/ibm-plex-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
-    <link href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans|IBM+Plex+Serif&display=swap&subset=latin-ext" rel="stylesheet">
-    <title>Aleksi Laine</title>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<script src="js/head.js"></script>
+<header class="site-header">
+    <div class="site-header__titles">
+        <h1>Aleksi Laine</h1>
+        <p>Game Programmer</p>
+    </div>
+</header>
 
-<main>
-    <article>
-    <section id="intro">
-        <header><h2>This website & I</h2></header>
-        <p>
-            Welcome to my portfolio and <a href="resume.html">resume</a>! This is where I showcase my skills and aspirations.
-            My focus is not on web development and it shows in this website, but it does the job.
-        </p>
-    </section>
-    <section id="projects">
-        <nav>
-            <header>
-                <h3>
-                    Navigation
-                </h3>
-            </header>
-            <ul>
-                <li><a href="resume.html">Resume</a></li>
-                <li><a href="3D_game.html">3D Adventure RPG</a></li>
-                <li><a href="game_project.html">2D Unity Games</a></li>
-                <!--<li><a href="med_app.html"> Android App: MedReminder</a></li>-->
-            </ul>
-        </nav>
-    </section>
+<nav class="site-nav" aria-label="Primary">
+    <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="3D_game.html">3D Adventure RPG</a></li>
+        <li><a href="game_project.html">Unity 2D Games</a></li>
+    </ul>
+</nav>
 
-    <section>
-        <header>
-            <h3>
-                About Me
-            </h3>
-        </header>
-        <p>
-            I am a third year ICT student at Metropolia University of Applied Sciences located in Espoo, Finland.
-            My major is game development, mainly focused on programming. I have had a passion for programming and
-            gaming for years now, but I took a few years to think what I really wanted and spent that time chauffeuring.
-            Finally I came to the conclusion that I should start studies in the field of programming. I had my expectations
-            that game programming would be my calling, but went into my studies open minded. My mind hasn't changed, programming
-            and designing games is absolutely what motivates me.
-        </p>
-        <p>
-            My completed projects are mostly small school projects, but most importantly, for the past 10 months I have
-            acted as a lead programmer in a voluntary group of 5-10 people working on a 3D adventure RPG. We started with Unity, but moved to Unreal Engine 4 last autumn and currently
-            making the transition to UE5. On this website I showcase what I can of the 3D RPG as well as best bits of my school projects.
-        </p>
-    </section>
+<main id="main">
+    <article class="panel">
+        <section id="intro">
+            <h2>This website &amp; I</h2>
+            <p class="lede">
+                Welcome to my portfolio and <a href="resume.html">resume</a>! This is where I showcase my skills and
+                aspirations.
+                My focus is not on web development and it shows in this website, but it does the job.
+            </p>
+        </section>
     </article>
-</main>
-<footer>
-    <section class="contact">
-        <header>
-            <h3>
-                Contact
-            </h3>
-        </header>
-        <ul>
-            <li>+358 50 407 9066</li>
-            <li>aleksi.laine@metropolia.fi</li>
-            <li>Tilanhoitajankaari 11 C 79<br>00790 Helsinki</li>
+
+    <section id="projects" class="panel" aria-labelledby="nav-heading">
+        <h2 id="nav-heading">Navigation</h2>
+        <ul class="card-grid">
+            <li class="card">
+                <h3><a href="resume.html">Resume</a></h3>
+                <p>Extremely motivated aspiring game programmer.</p>
+            </li>
+            <li class="card">
+                <h3><a href="3D_game.html">3D Adventure RPG</a></h3>
+                <p>
+                    The project was initiated in 2020 by the frontman of Finnish rock band Waltari to promote Finnish
+                    culture and history.
+                </p>
+            </li>
+            <li class="card">
+                <h3><a href="game_project.html">2D Unity Games</a></h3>
+                <p>Roguelike Dungeon Survival &middot; Space Invaders Copy</p>
+            </li>
         </ul>
     </section>
+
+    <article class="panel">
+        <section id="about">
+            <h2>About Me</h2>
+            <p>
+                I am a third year ICT student at Metropolia University of Applied Sciences located in Espoo, Finland.
+                My major is game development, mainly focused on programming. I have had a passion for programming and
+                gaming for years now, but I took a few years to think what I really wanted and spent that time
+                chauffeuring.
+                Finally I came to the conclusion that I should start studies in the field of programming. I had my
+                expectations
+                that game programming would be my calling, but went into my studies open minded. My mind hasn't changed,
+                programming
+                and designing games is absolutely what motivates me.
+            </p>
+            <p>
+                My completed projects are mostly small school projects, but most importantly, for the past 10 months I
+                have
+                acted as a lead programmer in a voluntary group of 5-10 people working on a 3D adventure RPG. We started
+                with Unity, but moved to Unreal Engine 4 last autumn and currently
+                making the transition to UE5. On this website I showcase what I can of the 3D RPG as well as best bits
+                of my school projects.
+            </p>
+        </section>
+    </article>
+</main>
+
+<footer class="site-footer">
+    <div class="site-footer__inner">
+        <h2>Contact</h2>
+        <ul>
+            <li><a href="https://www.linkedin.com/in/aleksi-o-laine/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="tel:+358504079066">+358 50 407 9066</a></li>
+            <li><a href="mailto:aleksila313@gmail.com">aleksila313@gmail.com</a></li>
+            <li>Helsinki, Finland</li>
+        </ul>
+    </div>
 </footer>
 </body>
 </html>

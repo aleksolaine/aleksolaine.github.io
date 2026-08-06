@@ -2,132 +2,188 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="description" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>3D Adventure RPG — Aleksi Laine</title>
+    <meta name="description"
+          content="Lead programmer on a 3D adventure RPG built in Unreal Engine and Unity: ability system, stances, AI, player movement and gameplay mechanics in C++ and C#.">
+    <link rel="canonical" href="https://aleksolaine.github.io/3D_game.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Aleksi Laine">
+    <meta property="og:title" content="3D Adventure RPG — Aleksi Laine">
+    <meta property="og:description"
+          content="Lead programmer on a 3D adventure RPG built in Unreal Engine and Unity: ability system, stances, AI, player movement and gameplay mechanics.">
+    <meta property="og:url" content="https://aleksolaine.github.io/3D_game.html">
+    <meta property="og:image" content="https://aleksolaine.github.io/img/coffeecode.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/ibm-plex-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/ibm-plex-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
-    <link href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans|IBM+Plex+Serif&display=swap&subset=latin-ext" rel="stylesheet">
-    <link href="lightbox2-2.11.1/dist/css/lightbox.css" rel="stylesheet" />
-    <title>Aleksi Laine</title>
 </head>
 <body>
-<main>
-    <article>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+    <div class="site-header__titles">
+        <h1><a href="index.html">Aleksi Laine</a></h1>
+        <p>Game Programmer</p>
+    </div>
+</header>
+
+<nav class="site-nav" aria-label="Primary">
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="3D_game.html" aria-current="page">3D Adventure RPG</a></li>
+        <li><a href="game_project.html">Unity 2D Games</a></li>
+    </ul>
+</nav>
+
+<main id="main">
+    <article class="panel">
         <section>
-            <header>
-                <h2>
-                    3D Adventure RPG Project
-                </h2>
-            </header>
+            <h2>3D Adventure RPG Project</h2>
             <p>
-                The project was initiated in 2020 by the frontman of Finnish rock band Waltari to promote Finnish culture and history.
+                The project was initiated in 2020 by the frontman of Finnish rock band Waltari to promote Finnish
+                culture and history.
                 A group of students and professionals from different fields was quickly built. In the spring of
-                2021 this group approached Metropolia in search of game programmers, which is where I joined in. We formed
-                a group of game developer students to work on the project's first proof of concept using Unity, which was
-                what we knew the best at the time. We spent approximately 5 months working on the proof of concept, which
-                was then used to make the first privately shared marketing materials. After that was completed, we made the
-                decision to experiment with Unreal Engine to make the next prototype. We worked on this next prototype for 3
+                2021 this group approached Metropolia in search of game programmers, which is where I joined in. We
+                formed
+                a group of game developer students to work on the project's first proof of concept using Unity, which
+                was
+                what we knew the best at the time. We spent approximately 5 months working on the proof of concept,
+                which
+                was then used to make the first privately shared marketing materials. After that was completed, we made
+                the
+                decision to experiment with Unreal Engine to make the next prototype. We worked on this next prototype
+                for 3
                 months and found Unreal Engine to be better suited for our needs.
             </p>
             <p>
-                Since the start of our Unity phase I have acted as a lead programmer, writing code in both C# in Unity and
-                C++ in Unreal Engine. Other than programming, my main responsibility has been characters and gameplay mechanics.
+                Since the start of our Unity phase I have acted as a lead programmer, writing code in both C# in Unity
+                and
+                C++ in Unreal Engine. Other than programming, my main responsibility has been characters and gameplay
+                mechanics.
                 This includes AI, abilities, player movement, animation logic, different stats for characters etc.
             </p>
-            <ul>
+            <ul class="toc">
                 <li><a href="#UE">Latest Prototyping in Unreal Engine</a></li>
                 <li><a href="#Unity">Earlier Unity Proof of Concept</a></li>
             </ul>
         </section>
     </article>
-    <article>
+
+    <article class="panel">
         <section id="UE">
-            <header>
-                <h2>
-                    Prototype in Unreal Engine
-                </h2>
-            </header>
-            <section id="game_media">
-                <h4>Playthrough of the Prototype</h4>
-                <iframe width="560" height="315" src="https://www.youtube.com/embed/CJM9Rd-cD_M" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </section>
+            <h2>Prototype in Unreal Engine</h2>
+
+            <h3>Playthrough of the Prototype</h3>
+            <div class="embed">
+                <a class="embed__facade" href="https://www.youtube.com/watch?v=CJM9Rd-cD_M"
+                   data-embed="https://www.youtube-nocookie.com/embed/CJM9Rd-cD_M?autoplay=1"
+                   data-title="Playthrough of the Unreal Engine prototype"
+                   target="_blank" rel="noopener">
+                    <img src="img/video-ue-prototype.jpg" width="960" height="540" loading="lazy" alt="">
+                    <span class="embed__play" aria-hidden="true"></span>
+                    <span class="embed__label">Play &ldquo;Unreal Engine 4 Dungeon Prototype&rdquo;
+                        <span>on YouTube</span></span>
+                </a>
+            </div>
+
             <p>
                 Our prototype in UE4 was to be a single, simple dungeon, where we could do combat testing. Obviously we
-                were all new to Unreal and relatively new to game development, so we didn't expect to get it perfect first try.
-                And we didn't, but we reached the aim of having a baseline build which we could test and learn what to do better.
+                were all new to Unreal and relatively new to game development, so we didn't expect to get it perfect
+                first try.
+                And we didn't, but we reached the aim of having a baseline build which we could test and learn what to
+                do better.
             </p>
             <p>
-                For the prototype's 3D models we had help from three Metropolia students. They made our characters and weapons,
+                For the prototype's 3D models we had help from three Metropolia students. They made our characters and
+                weapons,
                 as well as some 2D-art.
                 The environment was made by our environment artist using the Megascans assets. Visual effects
                 were made by another member of the group. I was responsible for programming and all gameplay mechanics.
             </p>
-            <header>
-                <h3>Abilities</h3>
-            </header>
+
+            <h3>Abilities</h3>
             <p>
-                The prototype includes a comprehensive ability system, with 8 different player abilities that combine together
+                The prototype includes a comprehensive ability system, with 8 different player abilities that combine
+                together
                 to strengthen and weaken each other. These abilities were accompanied by basic melee and ranged combos.
-                All combat used resources from three gauges: Health, Spirit and Ultimate. Health was obviously needed to stay
+                All combat used resources from three gauges: Health, Spirit and Ultimate. Health was obviously needed to
+                stay
                 alive, but could be drained to use Spirit abilities more effectively. Spirit gauge was our version of a
-                traditional "Mana" gauge. If the player drained it too far, it started draining health also. Ultimate gauge
+                traditional "Mana" gauge. If the player drained it too far, it started draining health also. Ultimate
+                gauge
                 was used for an ultimate attack, but could also be used for healing the player.
             </p>
             <p>
-                Since the beginning of the process, my aim was to program the abilities in a way, that would make it easy to
+                Since the beginning of the process, my aim was to program the abilities in a way, that would make it
+                easy to
                 create new abilities in the editor. This I feel I succeeded in, and our planned abilities could be
                 created in just a few minutes per ability, and all of their stats modified during testing.
             </p>
-            <header>
-                <h3>Stances</h3>
-            </header>
+
+            <h3>Stances</h3>
             <p>
                 To accompany our complex abilities, we designed two stances. The default stance is the damage dealing
-                stance, where your abilities are the most effective, but quickly drain your spirit gauge. To recover spirit
-                gauge, the player needed to switch to spirit stance, where abilities weren't as hard hitting, but rather defensive.
-                In this stance spirit gauge replenishes automatically, but also parries and well timed dodges can be used to
+                stance, where your abilities are the most effective, but quickly drain your spirit gauge. To recover
+                spirit
+                gauge, the player needed to switch to spirit stance, where abilities weren't as hard hitting, but rather
+                defensive.
+                In this stance spirit gauge replenishes automatically, but also parries and well timed dodges can be
+                used to
                 speed up the gauge gains.
             </p>
-            <header>
-                <h3>My Experience</h3>
-            </header>
+
+            <h3>My Experience</h3>
             <p>
-                Working with Unreal Engine taught me new ways of programming and I'm excited to learn more. Moving forward,
-                I will strive to be more organised and keep code separated in modules to make editing safer. This is something
+                Working with Unreal Engine taught me new ways of programming and I'm excited to learn more. Moving
+                forward,
+                I will strive to be more organised and keep code separated in modules to make editing safer. This is
+                something
                 I've already clearly improved in since the early Unity days, but there's a long way to go still.
             </p>
         </section>
+
         <section id="Unity">
-            <header>
-                <h2>
-                    First Proof of Concept in Unity
-                </h2>
-                <iframe width="560" height="315" src="https://www.youtube.com/embed/6lAyW3sGbP8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </header>
+            <h2>First Proof of Concept in Unity</h2>
+            <div class="embed">
+                <a class="embed__facade" href="https://www.youtube.com/watch?v=6lAyW3sGbP8"
+                   data-embed="https://www.youtube-nocookie.com/embed/6lAyW3sGbP8?autoplay=1"
+                   data-title="Showcase video of the Unity proof of concept"
+                   target="_blank" rel="noopener">
+                    <img src="img/video-unity-poc.jpg" width="960" height="540" loading="lazy" alt="">
+                    <span class="embed__play" aria-hidden="true"></span>
+                    <span class="embed__label">Play &ldquo;Kings Road: Tales from the North - Game Trailer&rdquo;
+                        <span>on YouTube</span></span>
+                </a>
+            </div>
             <p>
                 This proof of concept was simply put together to be able to make a video showcasing our intentions. This
-                Unity version was made before the Unreal one, but by the same people, with me in the same role of programming
-                and gameplay mechanics. We lacked any 3D-artists for this project though, so all 3D-art is from free asset packs.
-            </p>
-            <p>
+                Unity version was made before the Unreal one, but by the same people, with me in the same role of
+                programming
+                and gameplay mechanics. We lacked any 3D-artists for this project though, so all 3D-art is from free
+                asset packs.
             </p>
         </section>
     </article>
 </main>
-<footer>
-    <section class="contact">
-        <header>
-            <h3>
-                Contact
-            </h3>
-        </header>
+
+<footer class="site-footer">
+    <div class="site-footer__inner">
+        <h2>Contact</h2>
         <ul>
-            <li>+358 50 407 9066</li>
-            <li>aleksi.laine@metropolia.fi</li>
-            <li>Tilanhoitajankaari 11 C 79<br>00790 Helsinki</li>
+            <li><a href="https://www.linkedin.com/in/aleksi-o-laine/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="tel:+358504079066">+358 50 407 9066</a></li>
+            <li><a href="mailto:aleksila313@gmail.com">aleksila313@gmail.com</a></li>
+            <li>Helsinki, Finland</li>
         </ul>
-    </section>
+    </div>
 </footer>
-<script src="js/head.js"></script>
-<script src="lightbox2-2.11.1/dist/js/lightbox-plus-jquery.js"></script>
+
+<script src="js/video.js" defer></script>
 </body>
 </html>
