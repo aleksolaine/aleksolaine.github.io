@@ -12,17 +12,20 @@ the entire deploy process.
 ## Layout
 
 ```
-index.html              Home: intro, project cards, about
-resume.html             Profile, projects, education, employment, skills
+index.html              Home: positioning, selected work, about
+resume.html             Condensed resume, skills, CV download
+professional.html       Metacore 2022-2026: Merge Mansion, Merge Vikings, recommendations
 3D_game.html            3D adventure RPG (Unreal Engine / Unity)
 game_project.html       Unity 2D games: Scavenger and Space Invaders
-med_app.html            MedReminder Android app
-website_project.html    Notes on this website
+med_app.html            MedReminder Android app  (unlinked, kept for its URL)
+website_project.html    Notes on this website    (unlinked, kept for its URL)
+
+Aleksi-Laine-CV.pdf     CV, linked from the resume page
 
 css/style.css           Whole stylesheet: design tokens, layout, components
 js/gallery.js           Native <dialog> lightbox for the Scavenger gallery
 fonts/                  Self-hosted IBM Plex Sans + Serif (woff2, OFL)
-img/                    Screenshots, thumbnails, banner
+img/                    Screenshots, thumbnails, banner, headshot
 vids/                   Raw gameplay captures (not referenced by any page)
 favicon.svg             AL monogram
 robots.txt, sitemap.xml

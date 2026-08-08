@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Aleksi Laine — Game Programmer</title>
     <meta name="description"
-          content="Portfolio and resume of Aleksi Laine, game programmer. Lead programmer on a 3D adventure RPG in Unreal Engine, plus 2D Unity game projects.">
-    <link rel="canonical" href="https://aleksolaine.github.io/index.html">
+          content="Game programmer with four years shipping live ops and core gameplay on mobile at Metacore. C# and Unity, with C++ and Unreal Engine. Based in Helsinki, Finland.">
+    <!--<link rel="canonical" href="https://aleksolaine.github.io/index.html"> -->
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Aleksi Laine">
     <meta property="og:title" content="Aleksi Laine — Game Programmer">
     <meta property="og:description"
-          content="Portfolio and resume of Aleksi Laine, game programmer. Lead programmer on a 3D adventure RPG in Unreal Engine, plus 2D Unity game projects.">
+          content="Game programmer with four years shipping live ops and core gameplay on mobile at Metacore. C# and Unity, with C++ and Unreal Engine. Based in Helsinki, Finland.">
     <meta property="og:url" content="https://aleksolaine.github.io/index.html">
     <meta property="og:image" content="https://aleksolaine.github.io/img/coffeecode.jpg">
     <meta name="twitter:card" content="summary_large_image">
@@ -27,7 +27,7 @@
 
 <header class="site-header">
     <div class="site-header__titles">
-        <h1>Aleksi Laine</h1>
+        <h1><a href="index.html">Aleksi Laine</a></h1>
         <p>Game Programmer</p>
     </div>
 </header>
@@ -36,6 +36,7 @@
     <ul>
         <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="resume.html">Resume</a></li>
+        <li><a href="professional.html">Professional</a></li>
         <li><a href="3D_game.html">3D Adventure RPG</a></li>
         <li><a href="game_project.html">Unity 2D Games</a></li>
     </ul>
@@ -43,61 +44,84 @@
 
 <main id="main">
     <article class="panel">
-        <section id="intro">
-            <h2>This website &amp; I</h2>
-            <p class="lede">
-                Welcome to my portfolio and <a href="resume.html">resume</a>! This is where I showcase my skills and
-                aspirations.
-                My focus is not on web development and it shows in this website, but it does the job.
-            </p>
+        <section id="about">
+            <h2>About me</h2>
+            <div class="about">
+                <!-- Above the fold now, so it loads eagerly and at high priority:
+                     this is the page's largest contentful paint element. -->
+                <img class="about__photo" src="img/aleksi-laine.jpg" width="512" height="512"
+                     fetchpriority="high" alt="Portrait of Aleksi Laine">
+                <div class="about__text">
+                    <!-- TODO Improve Text -->
+                    <p>
+                        I have had a passion for programming and gaming for years. I took a few years to think
+                        about what I really wanted before starting studies in game programming at Metropolia,
+                        and my mind hasn't changed since &mdash; programming and designing games is absolutely
+                        what motivates me.
+                    </p>
+                    <p>
+                        I joined Metacore through their Press Play trainee programme in 2022 and spent four
+                        years there, growing from development tools into owning named features in one of the
+                        studio's biggest titles. Outside professional work I have been lead programmer on a
+                        volunteer <a href="3D_game.html">3D adventure RPG</a>.
+                    </p>
+                    <p>
+                        Based in Helsinki, Finland.
+                    </p>
+                </div>
+            </div>
+
+            <figure class="quote quote--teaser">
+                <blockquote>
+                    <p>
+                        &ldquo;Aleksi is an excellent developer who can both independently develop new features
+                        from scratch and improve upon existing systems developed by others.&rdquo;
+                    </p>
+                </blockquote>
+                <figcaption>
+                    <b>Aleksanteri Hirvonen</b>
+                    Currently Client Developer at Metacore &mdash;
+                    <a href="professional.html#recommendations">read all recommendations</a>
+                </figcaption>
+            </figure>
         </section>
     </article>
-
-    <section id="projects" class="panel" aria-labelledby="nav-heading">
-        <h2 id="nav-heading">Navigation</h2>
-        <ul class="card-grid">
-            <li class="card">
-                <h3><a href="resume.html">Resume</a></h3>
-                <p>Extremely motivated aspiring game programmer.</p>
-            </li>
-            <li class="card">
-                <h3><a href="3D_game.html">3D Adventure RPG</a></h3>
-                <p>
-                    The project was initiated in 2020 by the frontman of Finnish rock band Waltari to promote Finnish
-                    culture and history.
-                </p>
-            </li>
-            <li class="card">
-                <h3><a href="game_project.html">2D Unity Games</a></h3>
-                <p>Roguelike Dungeon Survival &middot; Space Invaders Copy</p>
-            </li>
-        </ul>
-    </section>
 
     <article class="panel">
-        <section id="about">
-            <h2>About Me</h2>
-            <p>
-                I am a third year ICT student at Metropolia University of Applied Sciences located in Espoo, Finland.
-                My major is game development, mainly focused on programming. I have had a passion for programming and
-                gaming for years now, but I took a few years to think what I really wanted and spent that time
-                chauffeuring.
-                Finally I came to the conclusion that I should start studies in the field of programming. I had my
-                expectations
-                that game programming would be my calling, but went into my studies open minded. My mind hasn't changed,
-                programming
-                and designing games is absolutely what motivates me.
+        <section id="intro">
+            <!-- TODO Aleksi: adjust this line to match your actual availability
+                 (remote? relocation? contract vs permanent?). -->
+            <p class="status">Open to game programming roles</p>
+            <h2>What's on this site</h2>
+            <p class="lede">
+                The <a href="resume.html">resume</a> is the condensed version of all of this &mdash; profile,
+                experience, education and skills on a single page, with a PDF you can download.
             </p>
             <p>
-                My completed projects are mostly small school projects, but most importantly, for the past 10 months I
-                have
-                acted as a lead programmer in a voluntary group of 5-10 people working on a 3D adventure RPG. We started
-                with Unity, but moved to Unreal Engine 4 last autumn and currently
-                making the transition to UE5. On this website I showcase what I can of the 3D RPG as well as best bits
-                of my school projects.
+                Most of my experience comes from four years at Metacore, and
+                <a href="professional.html">professional game development</a> is the page that covers it
+                properly: the features I shipped, the ones I took over and kept running, and what the people
+                I worked with had to say about it.
+            </p>
+            <p>
+                The two project pages &mdash; the <a href="3D_game.html">3D adventure RPG</a> and the
+                <a href="game_project.html">Unity 2D games</a> &mdash; are older, from my studies and a
+                volunteer project, and they all predate my time at Metacore. While I was employed my focus went
+                there, and the small hobby projects I started on the side never got driven to a polished
+                conclusion.
+            </p>
+            <p>
+                <!-- TODO Aleksi: "between roles" is my wording for what you described as being
+                     unemployed. Change it if you'd rather be more direct. -->
+                Now that I am between roles I have picked those projects back up, so expect more to appear
+                here before long.
+            </p>
+            <p>
+                <a class="btn" href="resume.html">See the resume</a>
             </p>
         </section>
     </article>
+
 </main>
 
 <footer class="site-footer">

@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Serves this site over http://localhost so it previews the way it actually deploys.
 
@@ -30,6 +30,7 @@ $types = @{
     '.gif'   = 'image/gif'
     '.webp'  = 'image/webp'
     '.woff2' = 'font/woff2'
+    '.pdf'   = 'application/pdf'
     '.xml'   = 'application/xml'
     '.txt'   = 'text/plain; charset=utf-8'
     '.mp4'   = 'video/mp4'

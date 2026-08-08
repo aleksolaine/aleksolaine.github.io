@@ -370,59 +370,6 @@ main {
 }
 
 /* --------------------------------------------------------------------------
-   Project cards (home)
-   -------------------------------------------------------------------------- */
-
-.card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-    gap: var(--sp-4);
-    padding: 0;
-    margin: 0;
-    list-style: none;
-}
-
-.card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-2);
-    height: 100%;
-    padding: var(--sp-5);
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--accent-deep);
-    border-radius: var(--radius);
-    transition: border-color .15s ease, transform .15s ease;
-}
-
-.card:hover,
-.card:focus-within {
-    border-color: var(--border-strong);
-    border-left-color: var(--accent);
-    transform: translateY(-2px);
-}
-
-.card h3 {
-    margin: 0;
-    font-size: var(--step-1);
-}
-
-/* Stretch the title link over the whole card so the card is one hit target */
-.card h3 a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-}
-
-.card p {
-    margin: 0;
-    font-size: var(--step--1);
-    color: var(--text-dim);
-    max-width: none;
-}
-
-/* --------------------------------------------------------------------------
    Resume
    -------------------------------------------------------------------------- */
 
@@ -817,6 +764,174 @@ tbody tr:last-child td {
     display: inline-flex;
     align-items: center;
     min-height: 40px;
+}
+
+/* --------------------------------------------------------------------------
+   Status badge, buttons, meta lines
+   -------------------------------------------------------------------------- */
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    margin-bottom: var(--sp-4);
+    padding: var(--sp-2) var(--sp-4);
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+}
+
+.status::before {
+    content: '';
+    flex: none;
+    width: .55rem;
+    height: .55rem;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    min-height: 44px;
+    padding: var(--sp-2) var(--sp-5);
+    background: var(--accent);
+    color: #140d18;
+    border-radius: var(--radius);
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color .15s ease;
+}
+
+.btn:hover {
+    background: var(--text);
+    color: #140d18;
+}
+
+/* Role + dates under a heading */
+.meta {
+    margin: -.35rem 0 var(--sp-4);
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    font-weight: 400;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--accent);
+    max-width: none;
+}
+
+/* --------------------------------------------------------------------------
+   Named feature blocks — carry the Metacore page in place of screenshots
+   -------------------------------------------------------------------------- */
+
+.feature-list {
+    display: grid;
+    gap: var(--sp-3);
+    padding: 0;
+    margin: 0 0 var(--sp-5);
+    list-style: none;
+}
+
+.feature {
+    padding: var(--sp-4) var(--sp-5);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-deep);
+    border-radius: var(--radius);
+}
+
+.feature h4 {
+    margin: 0 0 var(--sp-2);
+    color: var(--accent);
+}
+
+.feature p {
+    margin: 0;
+    max-width: none;
+}
+
+/* --------------------------------------------------------------------------
+   Recommendations
+   -------------------------------------------------------------------------- */
+
+.quote {
+    margin: 0 0 var(--sp-5);
+    padding: var(--sp-5);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.quote:last-child {
+    margin-bottom: 0;
+}
+
+/* Sitting under the About block, it needs its own breathing room above */
+.about + .quote {
+    margin-top: var(--sp-5);
+}
+
+.quote blockquote {
+    margin: 0 0 var(--sp-4);
+    padding-left: var(--sp-4);
+    border-left: 3px solid var(--accent-deep);
+}
+
+.quote blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+.quote figcaption {
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    color: var(--text-dim);
+}
+
+.quote figcaption b {
+    display: block;
+    font-size: var(--step-0);
+    font-weight: 600;
+    color: var(--text);
+}
+
+/* Short teaser version used on the landing page */
+.quote--teaser blockquote {
+    font-size: var(--step-1);
+    border-left-color: var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+   About block with photo
+   -------------------------------------------------------------------------- */
+
+.about {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-5);
+    align-items: flex-start;
+}
+
+/* Framed the way the CV frames it: square crop, generous rounding, accent ring */
+.about__photo {
+    flex: none;
+    width: min(100%, 13rem);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 3px solid var(--accent);
+    border-radius: 18px;
+}
+
+.about__text {
+    flex: 1 1 20rem;
+}
+
+.about__text > :last-child {
+    margin-bottom: 0;
 }
 
 /* --------------------------------------------------------------------------
