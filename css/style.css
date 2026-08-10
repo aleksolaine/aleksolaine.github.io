@@ -986,29 +986,42 @@ tbody tr:last-child td {
    About block with photo
    -------------------------------------------------------------------------- */
 
+/* flow-root contains the floated photo, so the quote below never rides up
+   alongside it and no clearfix is needed. */
 .about {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--sp-5);
-    align-items: flex-start;
+    display: flow-root;
 }
 
-/* Framed the way the CV frames it: square crop, generous rounding, accent ring */
+/* Framed the way the CV frames it: square crop, generous rounding, accent ring.
+   Floated top-right so the paragraphs wrap down its left side. */
 .about__photo {
-    flex: none;
-    width: min(100%, 13rem);
+    float: right;
+    width: min(45%, 13rem);
+    margin: 0 0 var(--sp-4) var(--sp-5);
     aspect-ratio: 1;
     object-fit: cover;
     border: 3px solid var(--accent);
     border-radius: 18px;
 }
 
-.about__text {
-    flex: 1 1 20rem;
+.about > p {
+    /* The float already reserves the space; let text use the full column */
+    max-width: none;
 }
 
-.about__text > :last-child {
+.about > p:last-child {
     margin-bottom: 0;
+}
+
+/* Below this the remaining text column is too narrow to wrap readably —
+   roughly 40 characters — so the photo goes back to sitting above the text. */
+@media (max-width: 40em) {
+    .about__photo {
+        float: none;
+        display: block;
+        width: min(100%, 13rem);
+        margin: 0 0 var(--sp-4);
+    }
 }
 
 /* --------------------------------------------------------------------------
