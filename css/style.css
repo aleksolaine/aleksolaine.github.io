@@ -927,9 +927,21 @@ tbody tr:last-child td {
     color: var(--accent);
 }
 
+/* The optional "Wiki Page" link, sitting between the heading and the body copy */
+.feature > a {
+    display: inline-block;
+    margin-bottom: var(--sp-3);
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+}
+
 .feature p {
-    margin: 0;
+    margin: 0 0 var(--sp-3);
     max-width: none;
+}
+
+.feature > :last-child {
+    margin-bottom: 0;
 }
 
 /* --------------------------------------------------------------------------
