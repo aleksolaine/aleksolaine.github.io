@@ -44,7 +44,8 @@
 
 <main id="main">
     <div class="resume-grid">
-        <section class="resume-card">
+      <div class="resume-col">
+        <section class="resume-card" id="profile">
             <h2>Profile</h2>
             <p>
                 A driven game programmer with four years of professional experience. Working for Metacore on <b>Merge Mansion</b> and <b>Merge Vikings</b>, I
@@ -58,11 +59,40 @@
                 I believe in clear but compassionate communication, active collaboration, and continuous learning.
             </p>
             <p>
+                Click below to download a PDF version of my CV.
+            </p>
+            <p>
                 <a class="btn" href="Aleksi-Laine-CV.pdf" download>Download CV (PDF)</a>
             </p>
         </section>
 
-        <section class="resume-card">
+        <section class="resume-card" id="references">
+            <h2>Recommendations</h2>
+            <p>
+                Written recommendations from past colleagues are quoted in full on the
+                <a href="professional.html#recommendations">professional game development page</a>.
+            </p>
+        </section>
+
+        <section class="resume-card" id="education">
+            <h2>Education</h2>
+            <ul class="timeline">
+                <li>
+                    <h4>Metropolia University of Applied Sciences</h4>
+                    <h5>2019 &ndash; ON PAUSE SINCE 2022</h5>
+                    <p>Game Programming. Paused just short of graduation due to work.</p>
+                </li>
+                <li>
+                    <h4>Tikkurila High School</h4>
+                    <h5>2009 &ndash; 2012</h5>
+                    <p>International Baccalaureate (IB)</p>
+                </li>
+            </ul>
+        </section>
+      </div>
+
+      <div class="resume-col">
+        <section class="resume-card" id="experience">
             <h2>Work Experience</h2>
             <ul class="timeline">
                 <li>
@@ -98,23 +128,7 @@
             </ul>
         </section>
 
-        <section class="resume-card">
-            <h2>Education</h2>
-            <ul class="timeline">
-                <li>
-                    <h4>Metropolia University of Applied Sciences</h4>
-                    <h5>2019 &ndash; ON PAUSE SINCE 2022</h5>
-                    <p>Game Programming. Paused just short of graduation due to work.</p>
-                </li>
-                <li>
-                    <h4>Tikkurila High School</h4>
-                    <h5>2009 &ndash; 2012</h5>
-                    <p>International Baccalaureate (IB)</p>
-                </li>
-            </ul>
-        </section>
-
-        <section class="resume-card">
+        <section class="resume-card" id="projects">
             <h2>Various Projects</h2>
             <ul>
                 <li><a href="3D_game.html">3D Adventure RPG</a> &mdash; Unreal Engine / Unity (<b>2021&ndash;2022</b>)</li>
@@ -123,6 +137,7 @@
                 <li>Unity VR Demo (<b>2020</b>) <a href="https://youtu.be/Ji-6XsrSi0s?si=AhTVoAja9zJlJnj6" target="_blank">Video</a></li>
             </ul>
         </section>
+      </div>
     </div>
 
     <section class="panel" aria-labelledby="skills-heading">
@@ -170,13 +185,6 @@
         </div>
     </section>
 
-    <section class="panel" aria-labelledby="refs-heading">
-        <h2 id="refs-heading">References</h2>
-        <p>
-            Written recommendations from past colleagues and supervisors are quoted in full on the
-            <a href="professional.html#recommendations">professional game development page</a>.
-        </p>
-    </section>
 </main>
 
 <footer class="site-footer">

@@ -373,11 +373,44 @@ main {
    Resume
    -------------------------------------------------------------------------- */
 
+/*
+ * Two independent columns rather than an auto-flowing grid. In a plain grid every
+ * card in a row is as tall as the tallest one, which left a gap under Profile;
+ * stacking each column separately lets the next card start right below.
+ *   left  — Profile, References, Education
+ *   right — Work Experience, Various Projects
+ */
 .resume-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
     gap: var(--sp-4);
     margin-bottom: var(--sp-6);
+}
+
+.resume-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+}
+
+@media (max-width: 47.99em) {
+    .resume-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* The wrappers dissolve, so every card becomes a direct grid item and can be
+       ordered independently of the column it sits in on wider screens. Work
+       Experience is the thing a reader wants second, not fourth. */
+    .resume-col {
+        display: contents;
+    }
+
+    #profile { order: 1; }
+    #experience { order: 2; }
+    #references { order: 3; }
+    #education { order: 4; }
+    #projects { order: 5; }
 }
 
 .resume-card {
@@ -823,6 +856,50 @@ tbody tr:last-child td {
     text-transform: uppercase;
     color: var(--accent);
     max-width: none;
+}
+
+/* --------------------------------------------------------------------------
+   Page-level note — dates the older project pages so a reader knows what
+   they are looking at before they start reading
+   -------------------------------------------------------------------------- */
+
+.note {
+    display: flex;
+    gap: var(--sp-4);
+    margin-bottom: var(--sp-6);
+    padding: var(--sp-4) var(--sp-5);
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+}
+
+/* Marker, not meaning — the text says everything, so hide it from the a11y tree */
+.note::before {
+    content: '!';
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    margin-top: .15rem;
+    background: var(--accent);
+    color: #140d18;
+    border-radius: 50%;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    line-height: 1;
+}
+
+.note p {
+    margin: 0;
+    max-width: none;
+    font-size: var(--step--1);
+}
+
+.note b {
+    font-family: var(--font-sans);
+    color: var(--accent);
 }
 
 /* --------------------------------------------------------------------------
