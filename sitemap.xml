@@ -20,12 +20,7 @@
         <loc>https://aleksolaine.github.io/game_project.html</loc>
         <priority>0.8</priority>
     </url>
-    <url>
-        <loc>https://aleksolaine.github.io/med_app.html</loc>
-        <priority>0.5</priority>
-    </url>
-    <url>
-        <loc>https://aleksolaine.github.io/website_project.html</loc>
-        <priority>0.3</priority>
-    </url>
 </urlset>
+
+<!-- med_app.html and website_project.html are intentionally omitted: they are kept
+     for their URLs but carry noindex, so they should not be submitted for crawling. -->
